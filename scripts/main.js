@@ -18,8 +18,10 @@ const applicationHTML = `
     </article>
 
     <article class="assignments">
+    <section class="detail--column details__Pairings">
         <h2>Pairings</h2>
-    </article>
+        ${Pairings()}
+    </section></article>
 `
 
 mainContainer.innerHTML = applicationHTML

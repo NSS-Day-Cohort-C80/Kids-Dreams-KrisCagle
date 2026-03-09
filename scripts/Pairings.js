@@ -1,33 +1,30 @@
-import { getChildren } from "./database.js"
-
+import { getChildren, getCelebrities } from "./database.js"
 const kids = getChildren()
 const celebrities = getCelebrities()
 
-const findCelebrityMatch = (kidObject, celebrityArray) => {
-    let celebrity = null
-
-    for (const celebrity of celebrtyArray) {
-
+const findCelebrityMatch = (kidObject, celebritiesArray) => {
+  for (const celeb of celebritiesArray) {
+    if (celeb.id === Number(kidObject.celebrityId)) {
+      return celeb
     }
-
-    return celebritiy
+  }
 }
 
 export const Pairings = () => {
-    let html = ""
-    html = "<ul>"
+  let pairingsHTML = "<ul>"
 
-    for (const kid of kids) {
-        const kidsStar = findCelebrityMatch(kid, celebrities)
-        html += `
-            <li>
-                ${kid.name} will be making memories with ${kidsStar.name}, a ${kidsStar.Sport} star, by ${kid.wish}
-            </li>
+  for (const kid of kids) {
+    for (const celeb of celebrities) {
+      if (celeb.id === Number(kid.celebrityId)) {
+        pairingsHTML += `
+          <li>
+            ${kid.name} will be making memories with ${celeb.name}, a ${celeb.sport} star, by ${kid.wish}
+          </li>
         `
+      }
     }
+  }
 
-    html += "</ul>"
-
-    return html
+  pairingsHTML += "</ul>"
+  return pairingsHTML
 }
-
